@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart & Payment – Tech Company</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    padding:0;
+    background:#f2f2f2;
+}
+
+/* MAIN WRAPPER */
+.main-container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+/* LEFT SIDE – CART */
+.cart-box{
+    flex:2;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+}
+
+/* TITLE */
+.title{
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+/* PRODUCT ROW */
+.cart-item{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    background:#f7f7f7;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+.cart-item img{
+    width:120px;
+    height:120px;
+    border-radius:12px;
+    object-fit:cover;
+}
+
+.item-info h3{
+    margin:0;
+    font-size:20px;
+    font-weight:700;
+}
+
+.item-info p{
+    margin-top:5px;
+    font-size:16px;
+    font-weight:600;
+}
+
+/* QTY BOX */
+.qty-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.qty-box button{
+    width:30px;
+    height:30px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    background:#08c941;
+    color:white;
+    font-size:18px;
+}
+
+.qty-box span{
+    font-size:16px;
+    font-weight:bold;
+}
+
+/* REMOVE */
+.remove-btn{
+    background:red;
+    color:#fff;
+    padding:8px 14px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* RIGHT SIDE – SUMMARY + PAYMENT */
+.payment-box{
+    flex:1;
+    background:#e3ffd8;
+    padding:20px;
+    border-radius:12px;
+    height:fit-content;
+}
+
+.payment-box h2{
+    margin-bottom:12px;
+}
+
+.summary{
+    background:#ffffff;
+    padding:12px;
+    border-radius:8px;
+}
+
+.summary div{
+    font-size:18px;
+    margin:8px 0;
+}
+
+/* ADDRESS FORM */
+.address-box{
+    margin-top:20px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+}
+
+.address-box input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* PAYMENT METHOD */
+.payment-method{
+    margin-top:20px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+}
+
+.pay-option{
+    margin:10px 0;
+}
+
+.pay-details{
+    margin-top:10px;
+    display:none;
+}
+
+/* CARD INPUTS */
+.card-input input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* UPI */
+.upi-input input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* ORDER BUTTON */
+.order-btn{
+    width:100%;
+    background:#08c941;
+    color:white;
+    font-size:20px;
+    padding:12px;
+    margin-top:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+/* ==== SUCCESS POPUP ==== */
+#successPopup{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-box{
+    background:white;
+    padding:25px;
+    text-align:center;
+    border-radius:12px;
+    width:300px;
+}
+
+.popup-box h3{
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.popup-box button{
+    padding:10px 15px;
+    border:none;
+    background:#08c941;
+    color:white;
+    margin-top:10px;
+    border-radius:10px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    .cart-item{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .qty-box{
+        justify-content:center;
+    }
+
+    .main-container{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+<body>
+<!-- ================= LOGIN POPUP ================= -->
+<div id="popup" class="popup-overlay">
+    <div class="popup-box">
+        <h2>Login</h2>
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+        <button id="loginBtn" class="login-btn">Login</button>
+        <button id="closePopup" class="close-btn">Close</button>
+    </div>
+</div>
+
+
+<!-- ================= NAVBAR ================= -->
+<header>
+    <div class="navbar">
+
+        <!-- Left -->
+        <div class="nav-left">
+            <img src="images/logo.PNG" class="logo">
+            <h2 class="brand-name">Tech Company</h2>
+        </div>
+
+        <!-- Center -->
+       <div class="nav-search">
+            <input type="text" placeholder="Search For">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <!-- Right -->
+        <div class="nav-right">
+            <i class="icon">🛒</i>
+            <i class="icon">🔔</i>
+
+            <!-- Register button (default) -->
+            <button id="registerBtn" class="register-btn">
+                <span id="registerText">Register</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- MENU -->
+    <nav class="menu">
+        <a href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="product.html">Product</a>
+        <a href="service.html">Service</a>
+        <a href="contact.html">Contact</a>
+        <a href="blogs.html">Blogs</a>
+    </nav>
+
+</header>
+<!-- ================= DROPDOWN ================= -->
+<div id="dropdownMenu">
+    <a href="account.html">My Profile</a>
+    <a href="account.html">My Orders</a>
+    <a href="account.html">Settings</a>
+    <a href="account.html">Logout</a>
+</div>
+
+<h1 class="title" style="text-align:center;">My Cart & Payment</h1>
+
+<div class="main-container">
+
+    <!-- LEFT: CART -->
+    <div class="cart-box">
+
+        <!-- Product 1 -->
+        <div class="cart-item">
+            <img src="images/Rectangle 177.png">
+            <div class="item-info">
+                <h3>Magnetic Charging Cable</h3>
+                <p>₹799</p>
+            </div>
+
+            <div class="qty-box">
+                <button onclick="dec(this)">-</button>
+                <span>1</span>
+                <button onclick="inc(this)">+</button>
+            </div>
+
+            <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="cart-item">
+            <img src="images/craiyon_193836_image 1.png">
+            <div class="item-info">
+                <h3>Extra Silicon Strap</h3>
+                <p>₹499</p>
+            </div>
+
+            <div class="qty-box">
+                <button onclick="dec(this)">-</button>
+                <span>1</span>
+                <button onclick="inc(this)">+</button>
+            </div>
+
+            <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+        </div>
+
+    </div>
+
+    <!-- RIGHT: PAYMENT -->
+    <div class="payment-box">
+
+        <h2>Order Summary</h2>
+        <div class="summary">
+            <div>Subtotal: ₹ <span id="subtotal">1298</span></div>
+            <div>Shipping: Free</div>
+            <div style="font-weight:bold;">Total: ₹ <span id="total">1298</span></div>
+        </div>
+
+        <!-- Address -->
+        <div class="address-box">
+            <h3>Delivery Address</h3>
+            <input type="text" id="name" placeholder="Full Name">
+            <input type="text" id="mobile" placeholder="Mobile Number">
+            <input type="text" id="address" placeholder="Full Address">
+            <input type="text" id="pincode" placeholder="Pincode">
+        </div>
+
+        <!-- PAYMENT SECTION -->
+        <div class="payment-method">
+            <h3>Payment Method</h3>
+
+            <label><input type="radio" name="pay" onclick="showUPI()"> UPI</label><br>
+            <label><input type="radio" name="pay" onclick="showCard()"> Debit / Credit Card</label><br>
+            <label><input type="radio" name="pay" onclick="hideAll()"> Cash on Delivery</label>
+
+            <!-- UPI BOX -->
+            <div id="upiBox" class="pay-details upi-input">
+                <input type="text" placeholder="Enter UPI ID (example@upi)">
+            </div>
+
+            <!-- CARD BOX -->
+            <div id="cardBox" class="pay-details card-input">
+                <input type="text" placeholder="Card Number">
+                <input type="text" placeholder="Expiry Date (MM/YY)">
+                <input type="text" placeholder="CVV">
+            </div>
+        </div>
+
+        <button class="order-btn" onclick="placeOrder()">Place Order</button>
+
+    </div>
+</div>
+
+<!-- SUCCESS POPUP -->
+<div id="successPopup">
+    <div class="popup-box">
+        <h3>Order Successful 🎉</h3>
+        <p>Your order has been placed!</p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <!-- LEFT SIDE: Logo + Brand Name -->
+        <div class="footer-left">
+            <img src="images/logo.PNG" class="footer-logo">
+            <h2 class="footer-brand">Tech Company</h2>
+        </div>
+
+        <!-- RIGHT SIDE COLUMNS -->
+        <div class="footer-columns">
+
+            <div class="footer-col">
+                <h3>Company</h3>
+                <p>About US</p>
+                <p>Services</p>
+                <p>Community</p>
+                <p>Testimonial</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Support</h3>
+                <p>Help Center</p>
+                <p>Webians</p>
+                <p>Feedback</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Links</h3>
+                <p>Course</p>
+                <p>Service</p>
+                <p>All in ond</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact US</h3>
+                <p><i class="fa-solid fa-phone"></i> +917789879034</p>
+                <p><i class="fa-solid fa-envelope"></i> nazer2000@gmail</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SOCIAL ICONS -->
+    <div class="footer-social">
+        <i class="fab fa-google icon"></i>
+        <i class="fab fa-twitter icon"></i>
+        <i class="fab fa-linkedin icon"></i>
+        <i class="fab fa-facebook icon"></i>
+    </div>
+
+</footer>
+<script src="script.js"></script>
+<script>
+function updateTotal(){
+    let rows=document.querySelectorAll(".cart-item");
+    let subtotal=0;
+
+    rows.forEach(row=>{
+        let price=parseInt(row.querySelector(".item-info p").innerText.replace("₹",""));
+        let qty=parseInt(row.querySelector(".qty-box span").innerText);
+        subtotal+=price*qty;
+    });
+
+    document.getElementById("subtotal").innerText=subtotal;
+    document.getElementById("total").innerText=subtotal;
+}
+
+function inc(btn){
+    let span=btn.previousElementSibling;
+    span.innerText=parseInt(span.innerText)+1;
+    updateTotal();
+}
+
+function dec(btn){
+    let span=btn.nextElementSibling;
+    if(span.innerText>1){
+        span.innerText=parseInt(span.innerText)-1;
+        updateTotal();
+    }
+}
+
+function removeItem(btn){
+    btn.parentElement.remove();
+    updateTotal();
+}
+
+/* PAYMENT REVEAL FUNCTIONS */
+function showUPI(){
+    document.getElementById("upiBox").style.display="block";
+    document.getElementById("cardBox").style.display="none";
+}
+
+function showCard(){
+    document.getElementById("upiBox").style.display="none";
+    document.getElementById("cardBox").style.display="block";
+}
+
+function hideAll(){
+    document.getElementById("upiBox").style.display="none";
+    document.getElementById("cardBox").style.display="none";
+}
+
+/* ORDER DONE */
+function placeOrder(){
+    document.getElementById("successPopup").style.display="flex";
+}
+
+function closePopup(){
+    document.getElementById("successPopup").style.display="none";
+}
+</script>
+
+</body>
+</html>

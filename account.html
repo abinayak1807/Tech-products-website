@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Account – All in One Page</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+    font-family: Arial;
+    background: #f1f1f1;
+    padding: 40px 0;
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* Top Buttons */
+.tab-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.tab-buttons button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    background: #b57cff;
+    color: white;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tab-buttons button:hover {
+    background: #9b4fff;
+}
+
+.tab-buttons button.active {
+    background: #7b2cff;
+}
+
+/* Sections */
+.section {
+    display: none;
+    animation: fadeIn 0.3s;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.box {
+    background: #fafafa;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.logout-btn {
+    background: red;
+    color: white;
+    padding: 12px;
+    border: none;
+    width: 100%;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<!-- ================= LOGIN POPUP ================= -->
+<div id="popup" class="popup-overlay">
+    <div class="popup-box">
+        <h2>Login</h2>
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+        <button id="loginBtn" class="login-btn">Login</button>
+        <button id="closePopup" class="close-btn">Close</button>
+    </div>
+</div>
+
+
+<!-- ================= NAVBAR ================= -->
+<header>
+    <div class="navbar">
+
+        <!-- Left -->
+        <div class="nav-left">
+            <img src="images/logo.PNG" class="logo">
+            <h2 class="brand-name">Tech Company</h2>
+        </div>
+
+        <!-- Center -->
+       <div class="nav-search">
+            <input type="text" placeholder="Search For">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <!-- Right -->
+        <div class="nav-right">
+            <i class="icon">🛒</i>
+            <i class="icon">🔔</i>
+
+            <!-- Register button (default) -->
+            <button id="registerBtn" class="register-btn">
+                <span id="registerText">Register</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- MENU -->
+    <nav class="menu">
+        <a href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="product.html">Product</a>
+        <a href="service.html">Service</a>
+        <a href="contact.html">Contact</a>
+        <a href="blogs.html">Blogs</a>
+    </nav>
+
+</header>
+<!-- ================= DROPDOWN ================= -->
+<div id="dropdownMenu">
+    <a href="account.html">My Profile</a>
+    <a href="account.html">My Orders</a>
+    <a href="account.html">Settings</a>
+    <a href="account.html">Logout</a>
+</div>
+
+<div class="container">
+    <h1 style="text-align:center;">My Account</h1>
+
+    <!-- BUTTONS -->
+    <div class="tab-buttons">
+        <button class="tab-btn active" onclick="openTab('profile')">My Profile</button>
+        <button class="tab-btn" onclick="openTab('orders')">My Orders</button>
+        <button class="tab-btn" onclick="openTab('settings')">Settings</button>
+        <button class="tab-btn" onclick="openTab('logout')">Logout</button>
+    </div>
+
+    <!-- PROFILE SECTION -->
+    <div class="section active" id="profile">
+        <div class="box">
+            <h2>My Profile</h2>
+            <p><strong>Name:</strong> Abinaya</p>
+            <p><strong>Email:</strong> abinaya@mail.com</p>
+            <p><strong>Mobile:</strong> 9876543210</p>
+        </div>
+    </div>
+
+    <!-- ORDERS SECTION -->
+    <div class="section" id="orders">
+        <div class="box">
+            <h2>My Orders</h2>
+            <p><strong>Order ID:</strong> #12345</p>
+            <p><strong>Product:</strong> Smart Watch</p>
+            <p><strong>Status:</strong> Delivered</p>
+        </div>
+
+        <div class="box">
+            <p><strong>Order ID:</strong> #67890</p>
+            <p><strong>Product:</strong> Charging Cable</p>
+            <p><strong>Status:</strong> Shipped</p>
+        </div>
+    </div>
+
+    <!-- SETTINGS SECTION -->
+    <div class="section" id="settings">
+        <div class="box">
+            <h2>Settings</h2>
+            <p>• Change Password</p>
+            <p>• Update Mobile Number</p>
+            <p>• Manage Delivery Address</p>
+        </div>
+    </div>
+
+    <!-- LOGOUT SECTION -->
+    <div class="section" id="logout">
+        <button class="logout-btn" onclick="alert('Logged out successfully!')">
+            Logout
+        </button>
+    </div>
+</div>
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <!-- LEFT SIDE: Logo + Brand Name -->
+        <div class="footer-left">
+            <img src="images/logo.PNG" class="footer-logo">
+            <h2 class="footer-brand">Tech Company</h2>
+        </div>
+
+        <!-- RIGHT SIDE COLUMNS -->
+        <div class="footer-columns">
+
+            <div class="footer-col">
+                <h3>Company</h3>
+                <p>About US</p>
+                <p>Services</p>
+                <p>Community</p>
+                <p>Testimonial</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Support</h3>
+                <p>Help Center</p>
+                <p>Webians</p>
+                <p>Feedback</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Links</h3>
+                <p>Course</p>
+                <p>Service</p>
+                <p>All in ond</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact US</h3>
+                <p><i class="fa-solid fa-phone"></i> +917789879034</p>
+                <p><i class="fa-solid fa-envelope"></i> nazer2000@gmail</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SOCIAL ICONS -->
+    <div class="footer-social">
+        <i class="fab fa-google icon"></i>
+        <i class="fab fa-twitter icon"></i>
+        <i class="fab fa-linkedin icon"></i>
+        <i class="fab fa-facebook icon"></i>
+    </div>
+
+</footer>
+<script src="script.js"></script>
+<script>
+function openTab(tabName) {
+    // hide all sections
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+    });
+
+    // remove active class from buttons
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    // show selected section
+    document.getElementById(tabName).classList.add('active');
+
+    // add active class to clicked button
+    event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

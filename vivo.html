@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivo Brands - 4x4 Grid</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f7f7f7;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    /* PRODUCT GRID */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        padding-bottom: 50px;
+    }
+
+    .product-card {
+        background: #e9e9e9;
+        border-radius: 12px;
+        padding: 12px;
+        text-align: center;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .product-card img {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        margin-bottom: 10px;
+    }
+
+    .product-card h4 {
+        margin: 6px 0;
+        font-size: 16px;
+    }
+
+    .product-card p {
+        margin: 2px 0;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .add-btn {
+        margin-top: 8px;
+        background: #ffcd00;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .add-btn:hover {
+        background: #ffb700;
+    }
+
+    /* COLOR DOTS */
+    .colors {
+        margin-top: 6px;
+    }
+
+    .dot {
+        width: 15px;
+        height: 15px;
+        display: inline-block;
+        border-radius: 50%;
+        margin: 0 3px;
+        border: 1px solid #333;
+    }
+
+    /* RESPONSIVE GRID */
+    @media(max-width: 992px) {
+        .product-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media(max-width: 600px) {
+        .product-grid {
+            grid-template-columns: 1fr;
+        }
+        .product-card img {
+            width: 120px;
+            height: 120px;
+        }
+    }
+
+    /* POPUP */
+    #cartPopup {
+        display: none;
+        position: fixed;
+        inset: 0;
+        justify-content: center;
+        align-items: center;
+        background: rgba(0,0,0,0.6);
+        z-index: 999999;
+    }
+
+    #cartPopup.show {
+        display: flex;
+    }
+
+    .popup-box {
+        width: 320px;
+        max-width: 90%;
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        position: relative;
+    }
+
+    .popup-img {
+        width: 150px;
+        max-width: 80%;
+        border-radius: 10px;
+    }
+
+    .close-popup {
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        font-size: 22px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #d40000;
+    }
+</style>
+</head>
+
+<body>
+<!-- ================= NAVBAR ================= -->
+<header>
+    <div class="navbar">
+
+        <!-- Left -->
+        <div class="nav-left">
+            <img src="images/logo.PNG" class="logo">
+            <h2 class="brand-name">Tech Company</h2>
+        </div>
+
+        <!-- Center -->
+       <div class="nav-search">
+            <input type="text" placeholder="Search For">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <!-- Right -->
+        <div class="nav-right">
+            <i class="icon">🛒</i>
+            <i class="icon">🔔</i>
+
+            <!-- Register button (default) -->
+            <button id="registerBtn" class="register-btn">
+                <span id="registerText">Register</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- MENU -->
+    <nav class="menu">
+        <a href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="product.html">Product</a>
+        <a href="service.html">Service</a>
+        <a href="contact.html">Contact</a>
+        <a href="blogs.html">Blogs</a>
+    </nav>
+
+</header>
+<!-- ================= DROPDOWN ================= -->
+<div id="dropdownMenu">
+    <a href="account.html">My Profile</a>
+    <a href="account.html">My Orders</a>
+    <a href="account.html">Settings</a>
+    <a href="account.html">Logout</a>
+</div>
+
+<!-- ================= LOGIN POPUP ================= -->
+<div id="popup" class="popup-overlay">
+    <div class="popup-box">
+        <h2>Login</h2>
+
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+
+        <button id="loginBtn" class="login-btn">Login</button>
+        <button id="closePopup" class="close-btn">Close</button>
+    </div>
+</div>
+
+<h2>Vivo Brands</h2>
+
+<!-- ============ PRODUCT GRID (4 × 4) ============ -->
+<div class="product-grid">
+
+    <!-- 1 -->
+    <div class="product-card">
+        <img src="images/Ellipse 92.png">
+        <h4>Vivo Y30</h4>
+        <p>₹15999</p>
+        <div class="colors">
+            <span class="dot" style="background:black;"></span>
+            <span class="dot" style="background:blue;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo Y30','₹15999')">Add To Cart</button>
+    </div>
+
+    <!-- 2 -->
+    <div class="product-card">
+        <img src="images/Ellipse 93.png">
+        <h4>Vivo Y33</h4>
+        <p>₹13999</p>
+        <div class="colors">
+            <span class="dot" style="background:red;"></span>
+            <span class="dot" style="background:gray;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo Y33','₹13999')">Add To Cart</button>
+    </div>
+
+    <!-- 3 -->
+    <div class="product-card">
+        <img src="images/Ellipse 94.png">
+        <h4>Vivo Y21</h4>
+        <p>₹11999</p>
+        <div class="colors">
+            <span class="dot" style="background:cyan;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo Y21','₹11999')">Add To Cart</button>
+    </div>
+
+    <!-- 4 -->
+    <div class="product-card">
+        <img src="images/Ellipse 95.png">
+        <h4>Vivo V20</h4>
+        <p>₹24999</p>
+        <div class="colors">
+            <span class="dot" style="background:pink;"></span>
+            <span class="dot" style="background:purple;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo V20','₹24999')">Add To Cart</button>
+    </div>
+
+    <!-- 5 -->
+    <div class="product-card">
+        <img src="images/Ellipse 96.png">
+        <h4>Vivo Y20</h4>
+        <p>₹12999</p>
+        <div class="colors">
+            <span class="dot" style="background:blue;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo Y20','₹12999')">Add To Cart</button>
+    </div>
+
+    <!-- 6 -->
+    <div class="product-card">
+        <img src="images/Ellipse 97.png">
+        <h4>Vivo Y56</h4>
+        <p>₹18999</p>
+        <div class="colors">
+            <span class="dot" style="background:purple;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo Y56','₹18999')">Add To Cart</button>
+    </div>
+
+    <!-- 7 -->
+    <div class="product-card">
+        <img src="images/Ellipse 98.png">
+        <h4>Vivo X50</h4>
+        <p>₹30999</p>
+        <div class="colors">
+            <span class="dot" style="background:blue;"></span>
+            <span class="dot" style="background:gray;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo X50','₹30999')">Add To Cart</button>
+    </div>
+
+    <!-- 8 -->
+    <div class="product-card">
+        <img src="images/Ellipse 99.png">
+        <h4>Vivo Y22</h4>
+        <p>₹14999</p>
+        <div class="colors">
+            <span class="dot" style="background:cyan;"></span>
+            <span class="dot" style="background:green;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo Y22','₹14999')">Add To Cart</button>
+    </div>
+
+    <!-- 1 -->
+    <div class="product-card">
+        <img src="images/Ellipse 100.png">
+        <h4>Vivo Y30</h4>
+        <p>₹15999</p>
+        <div class="colors">
+            <span class="dot" style="background:black;"></span>
+            <span class="dot" style="background:blue;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo Y30','₹15999')">Add To Cart</button>
+    </div>
+
+    <!-- 2 -->
+    <div class="product-card">
+        <img src="images/Ellipse 101.png">
+        <h4>Vivo Y33</h4>
+        <p>₹13999</p>
+        <div class="colors">
+            <span class="dot" style="background:red;"></span>
+            <span class="dot" style="background:gray;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo Y33','₹13999')">Add To Cart</button>
+    </div>
+
+    <!-- 3 -->
+    <div class="product-card">
+        <img src="images/Ellipse 94.png">
+        <h4>Vivo Y21</h4>
+        <p>₹11999</p>
+        <div class="colors">
+            <span class="dot" style="background:cyan;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo Y21','₹11999')">Add To Cart</button>
+    </div>
+
+    <!-- 4 -->
+    <div class="product-card">
+        <img src="images/Ellipse 95.png">
+        <h4>Vivo V20</h4>
+        <p>₹24999</p>
+        <div class="colors">
+            <span class="dot" style="background:pink;"></span>
+            <span class="dot" style="background:purple;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo V20','₹24999')">Add To Cart</button>
+    </div>
+
+    <!-- 5 -->
+    <div class="product-card">
+        <img src="images/Ellipse 96.png">
+        <h4>Vivo Y20</h4>
+        <p>₹12999</p>
+        <div class="colors">
+            <span class="dot" style="background:blue;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo Y20','₹12999')">Add To Cart</button>
+    </div>
+
+    <!-- 6 -->
+    <div class="product-card">
+        <img src="images/Ellipse 97.png">
+        <h4>Vivo Y56</h4>
+        <p>₹18999</p>
+        <div class="colors">
+            <span class="dot" style="background:purple;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo Y56','₹18999')">Add To Cart</button>
+    </div>
+
+    <!-- 7 -->
+    <div class="product-card">
+        <img src="images/Ellipse 98.png">
+        <h4>Vivo X50</h4>
+        <p>₹30999</p>
+        <div class="colors">
+            <span class="dot" style="background:blue;"></span>
+            <span class="dot" style="background:gray;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo X50','₹30999')">Add To Cart</button>
+    </div>
+
+    <!-- 8 -->
+    <div class="product-card">
+        <img src="images/Ellipse 99.png">
+        <h4>Vivo Y22</h4>
+        <p>₹14999</p>
+        <div class="colors">
+            <span class="dot" style="background:cyan;"></span>
+            <span class="dot" style="background:green;"></span>
+        </div>
+        <button class="add-btn" onclick="openCartPopup('images/Ellipse 92.png','Vivo Y22','₹14999')">Add To Cart</button>
+    </div>
+
+
+</div>
+
+
+<!-- ========================================================= -->
+                <!-- ========= POPUP ====== -->
+<!-- ========================================================= -->
+
+<div id="cartPopup" class="popup-overlay">
+    <div class="popup-box">
+        <button class="close-popup" onclick="closeCartPopup()">✖</button>
+
+        <img id="popupImg" class="popup-img">
+        <h2 id="popupName"></h2>
+        <h3 id="popupPrice"></h3>
+
+        <label>Quantity:</label><br>
+        <input type="number" id="popupQty" value="1" min="1">
+
+        <button class="popup-add-btn" onclick="confirmAddToCart()">Confirm Add To Cart</button>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- FOOTER (your original footer) -->
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-left">
+            <img src="images/logo.PNG" class="footer-logo">
+            <h2 class="footer-brand">Tech Company</h2>
+        </div>
+
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h3>Company</h3>
+                <p>About US</p>
+                <p>Services</p>
+                <p>Community</p>
+                <p>Testimonial</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Support</h3>
+                <p>Help Center</p>
+                <p>Webians</p>
+                <p>Feedback</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Links</h3>
+                <p>Course</p>
+                <p>Service</p>
+                <p>All in ond</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact US</h3>
+                <p><i class="fa-solid fa-phone"></i> +917789879034</p>
+                <p><i class="fa-solid fa-envelope"></i> nazer2000@gmail</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-social">
+        <i class="fab fa-google icon"></i>
+        <i class="fab fa-twitter icon"></i>
+        <i class="fab fa-linkedin icon"></i>
+        <i class="fab fa-facebook icon"></i>
+    </div>
+</footer>
+
+
+<script>
+function openCartPopup(img, name, price) {
+    document.getElementById("popupImg").src = img;
+    document.getElementById("popupName").innerText = name;
+    document.getElementById("popupPrice").innerText = price;
+
+    document.getElementById("cartPopup").classList.add("show");
+}
+
+function closeCartPopup() {
+    document.getElementById("cartPopup").classList.remove("show");
+}
+
+function confirmAddToCart() {
+    let qty = document.getElementById("popupQty").value;
+    alert("Added to Cart Successfully! Quantity: " + qty);
+    closeCartPopup();
+}
+
+document.getElementById("cartPopup").addEventListener("click", function(e) {
+    if (e.target.id === "cartPopup") closeCartPopup();
+});
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closeCartPopup();
+});
+</script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refrigerators</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f7f7f7;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1, h2 {
+        text-align: left;
+        margin: 25px 0 15px;
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 32px;
+    }
+
+    /* GRID SECTION */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+
+    .product-card {
+        background: #e9e9e9;
+        border-radius: 10px;
+        padding: 12px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .product-card img {
+        width: 150px;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    .product-card h4 {
+        margin: 5px 0;
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+    .product-card p {
+        margin: 2px 0;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    /* Color Dots */
+    .colors .dot {
+        width: 14px;
+        height: 14px;
+        display: inline-block;
+        border-radius: 50%;
+        margin: 0 3px;
+        border: 1px solid #000;
+    }
+
+    /* Add To Cart Button */
+    .add-btn {
+        margin-top: 7px;
+        background: #ffcd00;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 5px;
+        font-size: 13px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .add-btn:hover {
+        background: #ffb700;
+    }
+
+    /* POPUP */
+    .popup-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+    }
+
+    .popup-box {
+        background: white;
+        width: 300px;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        position: relative;
+    }
+
+    .close-popup {
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        font-size: 22px;
+        cursor: pointer;
+        color: red;
+    }
+
+    .popup-img {
+        width: 150px;
+        height: auto;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    .popup-add-btn {
+        margin-top: 15px;
+        width: 100%;
+        padding: 10px;
+        background: #ffac06;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+</style>
+
+</head>
+<body>
+<!-- ================= NAVBAR ================= -->
+<header>
+    <div class="navbar">
+
+        <!-- Left -->
+        <div class="nav-left">
+            <img src="images/logo.PNG" class="logo">
+            <h2 class="brand-name">Tech Company</h2>
+        </div>
+
+        <!-- Center -->
+       <div class="nav-search">
+            <input type="text" placeholder="Search For">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <!-- Right -->
+        <div class="nav-right">
+            <i class="icon">🛒</i>
+            <i class="icon">🔔</i>
+
+            <!-- Register button (default) -->
+            <button id="registerBtn" class="register-btn">
+                <span id="registerText">Register</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- MENU -->
+    <nav class="menu">
+        <a href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="product.html">Product</a>
+        <a href="service.html">Service</a>
+        <a href="contact.html">Contact</a>
+        <a href="blogs.html">Blogs</a>
+    </nav>
+
+</header>
+<!-- ================= DROPDOWN ================= -->
+<div id="dropdownMenu">
+    <a href="account.html">My Profile</a>
+    <a href="account.html">My Orders</a>
+    <a href="account.html">Settings</a>
+    <a href="account.html">Logout</a>
+</div>
+
+<!-- ================= LOGIN POPUP ================= -->
+<div id="popup" class="popup-overlay">
+    <div class="popup-box">
+        <h2>Login</h2>
+
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+
+        <button id="loginBtn" class="login-btn">Login</button>
+        <button id="closePopup" class="close-btn">Close</button>
+    </div>
+</div>
+
+<h1>Refrigerator</h1>
+
+<!-- ================= SAMSUNG ================= -->
+<h2>Samsung</h2>
+
+<div class="product-grid">
+
+    <div class="product-card">
+        <img src="images/Rectangle 263.png">
+        <h4>Single Door</h4>
+        <p>₹11500</p>
+        <div class="colors">
+            <span class="dot" style="background:blue;"></span>
+            <span class="dot" style="background:lightblue;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="Samsung Single Door" data-price="₹11500">Add To Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/Rectangle 264.png">
+        <h4>Double Door</h4>
+        <p>₹24000</p>
+        <div class="colors">
+            <span class="dot" style="background:gray;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="Samsung Double Door" data-price="₹24000">Add To Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/Rectangle 265.png">
+        <h4>3 Door</h4>
+        <p>₹45000</p>
+        <div class="colors">
+            <span class="dot" style="background:cyan;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="Samsung 3 Door" data-price="₹45000">Add To Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/Rectangle 266.png">
+        <h4>4 Door</h4>
+        <p>₹98000</p>
+        <div class="colors">
+            <span class="dot" style="background:silver;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="Samsung 4 Door" data-price="₹98000">Add To Cart</button>
+    </div>
+
+</div>
+
+<!-- ================= LG ================= -->
+<h2>LG</h2>
+
+<div class="product-grid">
+
+    <div class="product-card">
+        <img src="images/Rectangle 267.png">
+        <h4>Single Door</h4>
+        <p>₹12000</p>
+        <div class="colors">
+            <span class="dot" style="background:blue;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="LG Single Door" data-price="₹12000">Add To Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/Rectangle 268.png">
+        <h4>Double Door</h4>
+        <p>₹26990</p>
+        <div class="colors">
+            <span class="dot" style="background:lightgray;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="LG Double Door" data-price="₹26990">Add To Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/Rectangle 269.png">
+        <h4>3 Door</h4>
+        <p>₹42990</p>
+        <div class="colors">
+            <span class="dot" style="background:lightblue;"></span>
+            <span class="dot" style="background:cyan;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="LG 3 Door" data-price="₹42990">Add To Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/Rectangle 270.png">
+        <h4>4 Door</h4>
+        <p>₹92990</p>
+        <div class="colors">
+            <span class="dot" style="background:white;"></span>
+            <span class="dot" style="background:silver;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="LG 4 Door" data-price="₹92990">Add To Cart</button>
+    </div>
+
+</div>
+
+<!-- ================= Whirlpool ================= -->
+<h2>Whirlpool</h2>
+
+<div class="product-grid">
+
+    <div class="product-card">
+        <img src="images/Rectangle 271.png">
+        <h4>Single Door</h4>
+        <p>₹11990</p>
+        <div class="colors">
+            <span class="dot" style="background:blue;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="Whirlpool Single Door" data-price="₹11990">Add To Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/Rectangle 272.png">
+        <h4>Double Door</h4>
+        <p>₹22990</p>
+        <div class="colors">
+            <span class="dot" style="background:gray;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="Whirlpool Double Door" data-price="₹22990">Add To Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/Rectangle 273.png">
+        <h4>3 Door</h4>
+        <p>₹31000</p>
+        <div class="colors">
+            <span class="dot" style="background:cyan;"></span>
+            <span class="dot" style="background:blue;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="Whirlpool 3 Door" data-price="₹31000">Add To Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/Rectangle 274.png">
+        <h4>4 Door</h4>
+        <p>₹78990</p>
+        <div class="colors">
+            <span class="dot" style="background:brown;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="Whirlpool 4 Door" data-price="₹78990">Add To Cart</button>
+    </div>
+
+</div>
+
+<!-- ================= Panasonic ================= -->
+<h2>Panasonic</h2>
+
+<div class="product-grid">
+
+    <div class="product-card">
+        <img src="images/Rectangle 275.png">
+        <h4>Single Door</h4>
+        <p>₹11550</p>
+        <div class="colors">
+            <span class="dot" style="background:blue;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="Panasonic Single Door" data-price="₹11550">Add To Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/Rectangle 276.png">
+        <h4>Double Door</h4>
+        <p>₹20990</p>
+        <div class="colors">
+            <span class="dot" style="background:silver;"></span>
+            <span class="dot" style="background:gray;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="Panasonic Double Door" data-price="₹20990">Add To Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/Rectangle 277.png">
+        <h4>3 Door</h4>
+        <p>₹28990</p>
+        <div class="colors">
+            <span class="dot" style="background:cyan;"></span>
+            <span class="dot" style="background:black;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="Panasonic 3 Door" data-price="₹28990">Add To Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/Rectangle 278.png">
+        <h4>4 Door</h4>
+        <p>₹58990</p>
+        <div class="colors">
+            <span class="dot" style="background:white;"></span>
+            <span class="dot" style="background:gray;"></span>
+        </div>
+        <button class="add-btn" data-img="images/Rectangle 263.png" data-name="Panasonic 4 Door" data-price="₹58990">Add To Cart</button>
+    </div>
+
+</div>
+
+<!-- ================= POPUP ================= -->
+<div id="cartPopup" class="popup-overlay">
+    <div class="popup-box">
+        <span class="close-popup" onclick="closeCartPopup()">✖</span>
+
+        <img id="popupImg" class="popup-img">
+        <h2 id="popupName"></h2>
+        <h3 id="popupPrice"></h3>
+
+        <label>Quantity:</label><br>
+        <input type="number" id="popupQty" value="1" min="1">
+
+        <button class="popup-add-btn" onclick="confirmAddToCart()">Confirm Add To Cart</button>
+    </div>
+</div> <br><br>
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <!-- LEFT SIDE: Logo + Brand Name -->
+        <div class="footer-left">
+            <img src="images/logo.PNG" class="footer-logo">
+            <h2 class="footer-brand">Tech Company</h2>
+        </div>
+
+        <!-- RIGHT SIDE COLUMNS -->
+        <div class="footer-columns">
+
+            <div class="footer-col">
+                <h3>Company</h3>
+                <p>About US</p>
+                <p>Services</p>
+                <p>Community</p>
+                <p>Testimonial</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Support</h3>
+                <p>Help Center</p>
+                <p>Webians</p>
+                <p>Feedback</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Links</h3>
+                <p>Course</p>
+                <p>Service</p>
+                <p>All in ond</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact US</h3>
+                <p><i class="fa-solid fa-phone"></i> +917789879034</p>
+                <p><i class="fa-solid fa-envelope"></i> nazer2000@gmail</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SOCIAL ICONS -->
+    <div class="footer-social">
+        <i class="fab fa-google icon"></i>
+        <i class="fab fa-twitter icon"></i>
+        <i class="fab fa-linkedin icon"></i>
+        <i class="fab fa-facebook icon"></i>
+    </div>
+
+</footer>
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+document.querySelectorAll(".add-btn").forEach(btn => {
+    btn.addEventListener("click", function() {
+        document.getElementById("popupImg").src = this.dataset.img;
+        document.getElementById("popupName").innerText = this.dataset.name;
+        document.getElementById("popupPrice").innerText = this.dataset.price;
+
+        document.getElementById("cartPopup").style.display = "flex";
+    });
+});
+
+function closeCartPopup() {
+    document.getElementById("cartPopup").style.display = "none";
+}
+
+function confirmAddToCart() {
+    let qty = document.getElementById("popupQty").value;
+    alert("Added to Cart Successfully! Quantity: " + qty);
+    closeCartPopup();
+}
+</script>
+<script src="script.js"></script>
+</body>
+</html>

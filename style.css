@@ -1,0 +1,703 @@
+
+/* ================= NAVBAR ================ */
+.navbar {
+    width: 100%;
+    background: #e4a8f8;
+    padding: 25px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+/* LEFT: Logo + Name */
+.nav-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo {
+    width: 55px;
+}
+
+.brand-name {
+    margin-top: 3px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* CENTER: Search Bar */
+.nav-search {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.nav-search input {
+    width: 60%;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.nav-search .search-icon {
+    position: absolute;
+    right: 21%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+}
+/* RIGHT: Icons + Register */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-right: 80px;
+}
+
+.icon {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.register-btn {
+    padding: 8px 20px;
+    background: #08c941;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* CIRCLE ACCOUNT IMAGE AFTER LOGIN */
+.account-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* NAV MENU */
+.menu {
+    text-align: center;
+    background: #e4a8f8;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+/* ================= DROPDOWN (MINIMAL) ================= */
+#dropdownMenu {
+    display: none;
+    position: absolute;
+    right: 80px;
+    top: 120px;
+    width: 150px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+#dropdownMenu a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+#dropdownMenu a:hover {
+    background: #f2f2f2;
+}
+
+
+/* ================= DROPDOWN MENU ================= */
+#dropdownMenu {
+    display: none;
+    position: absolute;
+    right: 80px;
+    top: 120px;
+    width: 150px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    z-index: 9999999;
+}
+
+#dropdownMenu a {
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+    display: block;
+}
+
+#dropdownMenu a:hover {
+    background: #f2f2f2;
+}
+
+.footer {
+    width: 100%;
+    background: #e5ff57;
+    padding: 40px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.footer-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-logo {
+    width: 90px;
+}
+
+.footer-brand {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.footer-columns {
+    flex: 4;
+    display: flex;
+    justify-content: space-evenly;
+    width: 100%;
+}
+
+.footer-col {
+    flex: 1;
+}
+
+.footer-col h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.footer-col p {
+    margin: 4px 0;
+    cursor: pointer;
+}
+
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 10px;
+}
+
+.footer-social .icon {
+    font-size: 30px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.footer-social .icon:hover {
+    color: #000;
+    transform: scale(1.2);
+}
+
+/* ================= FIXED POPUP (WORKS ON ALL PAGES) ================= */
+#popup {
+    display: none; 
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    justify-content: center;
+    align-items: center;
+    z-index: 999999;
+}
+
+#popup.show {
+    display: flex;
+}
+
+.popup-box {
+    background: white;
+    padding: 25px;
+    width: 320px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.popup-box input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.login-btn {
+    width: 90%;
+    padding: 10px;
+    background: #08c941;
+    border: none;
+    color: white;
+    border-radius: 8px;
+}
+
+.close-btn {
+    width: 90%;
+    padding: 10px;
+    background: #ff4444;
+    border: none;
+    color: white;
+    border-radius: 8px;
+}
+
+/* ===========================================
+   RESPONSIVE DESIGN FIXES (MOBILE + TABLET)
+   =========================================== */
+
+/* ===================== TABLET VIEW ===================== */
+@media (max-width: 992px) {
+
+    /* NAVBAR */
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .nav-search input {
+        width: 80%;
+    }
+
+    .nav-search .search-icon {
+        right: 12%;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 15px 0;
+    }
+
+    /* HERO SECTION */
+    .hero-banner {
+        flex-direction: column;
+        text-align: center;
+        height: auto;
+        padding: 40px 20px;
+    }
+
+    .hero-left {
+        width: 100%;
+    }
+
+    .hero-left h1 {
+        font-size: 40px;
+    }
+
+    .hero-left p {
+        font-size: 18px;
+    }
+
+    .hero-right img {
+        width: 250px;
+        margin-top: 25px;
+    }
+
+    .hero-social {
+        justify-content: center;
+        margin-right: 0;
+    }
+
+    /* WHY CHOOSE */
+    .choose-box {
+        width: 45%;
+    }
+
+    /* PRODUCT CONTEXT */
+    .context-item {
+        flex-direction: column;
+    }
+
+    .context-img {
+        width: 80%;
+    }
+
+    .context-box {
+        width: 90%;
+        margin-top: 15px;
+    }
+
+    .context-box::before {
+        display: none; /* remove arrow for smaller screens */
+    }
+
+    /* FOOTER */
+    .footer {
+        padding: 30px 20px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-columns {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .footer-col {
+        width: 45%;
+    }
+}
+
+
+/* ===================== MOBILE VIEW ===================== */
+@media (max-width: 600px) {
+
+    /* NAVBAR */
+    .navbar {
+        padding: 15px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+    }
+
+    .nav-right {
+        margin-right: 0;
+        gap: 12px;
+    }
+
+    .nav-search input {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .nav-search .search-icon {
+        right: 8%;
+    }
+
+    .menu {
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    /* HERO */
+    .hero-left h1 {
+        font-size: 32px;
+    }
+
+    .hero-left p {
+        font-size: 16px;
+    }
+
+    .hero-btn {
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+
+    .hero-right img {
+        width: 180px;
+    }
+
+    /* WHY CHOOSE */
+    .choose-box {
+        width: 80%;
+    }
+
+    /* PRODUCT CONTEXT */
+    .context-img {
+        width: 100%;
+    }
+
+    .context-box {
+        width: 100%;
+        padding: 20px;
+    }
+
+    /* FOOTER */
+    .footer-columns {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-col {
+        width: 100%;
+    }
+
+    .footer-social {
+        gap: 15px;
+    }
+}
+/* ============================================================
+   RESPONSIVE — ABOUT PAGE (NAVBAR, CARDS, FOOTER, ETC.)
+   ============================================================ */
+
+/* ===================== TABLET VIEW ===================== */
+@media (max-width: 992px) {
+
+    /* NAVBAR */
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .nav-search input {
+        width: 80%;
+    }
+
+    .nav-search .search-icon {
+        right: 12%;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 12px 0;
+    }
+
+    /* ABOUT TITLE */
+    .about-title h1 {
+        font-size: 34px;
+    }
+
+    .about-title p {
+        font-size: 16px;
+        padding: 0 10px;
+    }
+
+    /* ABOUT CARDS */
+    .about-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .about-img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .about-text h3 {
+        font-size: 18px;
+    }
+
+    .about-text p {
+        font-size: 15px;
+    }
+
+    /* FOOTER */
+    .footer {
+        padding: 30px 20px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-columns {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .footer-col {
+        width: 45%;
+        text-align: center;
+    }
+}
+
+/* ===================== MOBILE VIEW ===================== */
+@media (max-width: 600px) {
+
+    /* NAVBAR */
+    .navbar {
+        padding: 12px;
+    }
+
+    .nav-left .brand-name {
+        font-size: 16px;
+    }
+
+    .nav-search input {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .nav-search .search-icon {
+        right: 8%;
+    }
+
+    .menu {
+        gap: 12px;
+        font-size: 14px;
+        flex-wrap: wrap;
+    }
+
+    /* ABOUT TITLE */
+    .about-title h1 {
+        font-size: 28px;
+    }
+
+    .about-title p {
+        font-size: 15px;
+        line-height: 24px;
+        padding: 0 10px;
+    }
+
+    /* ABOUT CARDS */
+    .about-card {
+        width: 92%;
+        padding: 18px;
+    }
+
+    .about-img {
+        width: 130px;
+        height: 130px;
+    }
+
+    .about-text h3 {
+        font-size: 17px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+    }
+
+    /* FOOTER */
+    .footer-columns {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-col {
+        width: 100%;
+        text-align: center;
+    }
+
+    .footer-social {
+        gap: 15px;
+    }
+}
+/* ============================================================
+   FULL RESPONSIVE — BLOGS PAGE (TABLET + MOBILE)
+   ============================================================ */
+
+/* ===================== TABLET VIEW ===================== */
+@media (max-width: 992px) {
+
+    /* PAGE TITLE */
+    .blog-title {
+        font-size: 34px;
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    /* BLOG CARD */
+    .blog-card {
+        width: 90%;
+        padding: 18px;
+    }
+
+    .blog-card img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .blog-text h3 {
+        font-size: 20px;
+    }
+
+    .blog-text p {
+        font-size: 15px;
+        line-height: 24px;
+    }
+
+    /* FOOTER */
+    .footer-top {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        text-align: center;
+    }
+
+    .footer-columns {
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .footer-col {
+        width: 45%;
+    }
+}
+
+/* ===================== MOBILE VIEW ===================== */
+@media (max-width: 600px) {
+
+    /* PAGE TITLE */
+    .blog-title {
+        font-size: 28px;
+        margin: 18px 0;
+        text-align: center;
+    }
+
+    /* BLOG CARD */
+    .blog-card {
+        width: 92%;
+        padding: 15px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .blog-card img {
+        width: 160px;
+        height: 160px;
+        margin-bottom: 12px;
+    }
+
+    .blog-text h3 {
+        font-size: 18px;
+    }
+
+    .blog-text p {
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    /* FOOTER */
+    .footer-columns {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .footer-col {
+        width: 100%;
+    }
+
+    .footer-social {
+        gap: 15px;
+    }
+}
+

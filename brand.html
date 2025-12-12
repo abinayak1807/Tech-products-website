@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Brands</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #fafafa;
+        margin: 0;
+        padding: 0;
+    }
+
+    .brand-section {
+        text-align: center;
+        padding: 40px 0;
+    }
+
+    .brand-section h2 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    .brand-section h3 {
+        text-align: left;
+        font-size: 22px;
+        margin: 35px 0 15px 12%;
+        font-weight: 700;
+    }
+
+    .brand-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 40px;
+        width: 60%;
+        margin: auto;
+        padding-bottom: 30px;
+    }
+
+    .brand-grid img {
+        width: 180px;
+        height: auto;
+        display: block;
+        margin: auto;
+        border-radius: 6px;
+    }
+</style>
+
+</head>
+<body>
+<!-- ================= NAVBAR ================= -->
+<header>
+    <div class="navbar">
+
+        <!-- Left -->
+        <div class="nav-left">
+            <img src="images/logo.PNG" class="logo">
+            <h2 class="brand-name">Tech Company</h2>
+        </div>
+
+        <!-- Center -->
+       <div class="nav-search">
+            <input type="text" placeholder="Search For">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <!-- Right -->
+        <div class="nav-right">
+            <i class="icon">🛒</i>
+            <i class="icon">🔔</i>
+
+            <!-- Register button (default) -->
+            <button id="registerBtn" class="register-btn">
+                <span id="registerText">Register</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- MENU -->
+    <nav class="menu">
+        <a href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="product.html">Product</a>
+        <a href="service.html">Service</a>
+        <a href="contact.html">Contact</a>
+        <a href="blogs.html">Blogs</a>
+    </nav>
+
+</header>
+<!-- ================= DROPDOWN ================= -->
+<div id="dropdownMenu">
+    <a href="account.html">My Profile</a>
+    <a href="account.html">My Orders</a>
+    <a href="account.html">Settings</a>
+    <a href="account.html">Logout</a>
+</div>
+
+<!-- ================= LOGIN POPUP ================= -->
+<div id="popup" class="popup-overlay">
+    <div class="popup-box">
+        <h2>Login</h2>
+
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+
+        <button id="loginBtn" class="login-btn">Login</button>
+        <button id="closePopup" class="close-btn">Close</button>
+    </div>
+</div>
+
+<div class="brand-section">
+    <h2>All Brands Are Available</h2>
+
+    <!-- =================== MOBILE BRANDS =================== -->
+    <h3>Mobiles Brands</h3>
+    <div class="brand-grid">
+        <img src="images/Rectangle 234.png">
+        <img src="images/Rectangle 227.png">
+
+        <img src="images/Rectangle 236.png">
+        <img src="images/Rectangle 213.png">
+
+        <img src="images/Rectangle 290.png">
+        <img src="images/Rectangle 215.png">
+
+        <img src="images/Rectangle 240.png">
+        <img src="images/Rectangle 217.png">
+
+        <img src="images/Rectangle 235.png">
+        <img src="images/Rectangle 243.png">
+    </div>
+
+
+    <!-- =================== ELECTRO BRANDS =================== -->
+    <h3>Electro Product Brands</h3>
+    <div class="brand-grid">
+        <img src="images/Rectangle 289.png">
+        <img src="images/Rectangle 214.png">
+
+        <img src="images/Rectangle 239.png">
+        <img src="images/Rectangle 216.png">
+
+        <img src="images/Rectangle 241.png">
+        <img src="images/Rectangle 218.png">
+
+        <img src="images/Rectangle 219.png">
+        <img src="images/Rectangle 220.png">
+
+        <img src="images/Rectangle 221.png">
+        <img src="images/Rectangle 222.png">
+
+        <img src="images/Rectangle 223.png">
+        <img src="images/Rectangle 224.png">
+
+        <img src="images/Rectangle 225.png">
+        <img src="images/Rectangle 226.png">
+    </div>
+
+
+    <!-- =================== GAGED BRANDS =================== -->
+    <h3>Gaged Brands</h3>
+    <div class="brand-grid">
+        <img src="images/Rectangle 227.png">
+        <img src="images/Rectangle 228.png">
+
+        <img src="images/Rectangle 229.png">
+        <img src="images/Rectangle 230.png">
+
+        <img src="images/Rectangle 231.png">
+        <img src="images/Rectangle 232.png">
+
+        <img src="images/Rectangle 233.png">
+        <img src="images/Rectangle 234.png">
+    </div>
+
+</div> <br><br>
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <!-- LEFT SIDE: Logo + Brand Name -->
+        <div class="footer-left">
+            <img src="images/logo.PNG" class="footer-logo">
+            <h2 class="footer-brand">Tech Company</h2>
+        </div>
+
+        <!-- RIGHT SIDE COLUMNS -->
+        <div class="footer-columns">
+
+            <div class="footer-col">
+                <h3>Company</h3>
+                <p>About US</p>
+                <p>Services</p>
+                <p>Community</p>
+                <p>Testimonial</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Support</h3>
+                <p>Help Center</p>
+                <p>Webians</p>
+                <p>Feedback</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Links</h3>
+                <p>Course</p>
+                <p>Service</p>
+                <p>All in ond</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact US</h3>
+                <p><i class="fa-solid fa-phone"></i> +917789879034</p>
+                <p><i class="fa-solid fa-envelope"></i> nazer2000@gmail</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SOCIAL ICONS -->
+    <div class="footer-social">
+        <i class="fab fa-google icon"></i>
+        <i class="fab fa-twitter icon"></i>
+        <i class="fab fa-linkedin icon"></i>
+        <i class="fab fa-facebook icon"></i>
+    </div>
+
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us – Tech Company</title>
+<link rel="stylesheet" href="style.css">
+<style>
+
+/* ===== ABOUT US TITLE ===== */
+.about-title{
+    text-align:center;
+    margin:40px auto 25px;
+    max-width:850px;
+}
+
+.about-title h1{
+    font-size:42px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.about-title p{
+    font-size:18px;
+    color:#444;
+    line-height:28px;
+}
+
+/* ===== ABOUT US CARDS ===== */
+.about-card{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    width:85%;
+    margin:25px auto;
+    padding:25px;
+    border-radius:12px;
+}
+
+.about-img{
+    width:180px;
+    height:180px;
+    border-radius:12px;
+    object-fit:cover;
+}
+
+.about-text h3{
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.about-text p{
+    font-size:16px;
+    line-height:24px;
+}
+
+/* Colors */
+.card-purple{ background:#d595f7; }
+.card-orange{ background:#ffcc80; }
+.card-green{ background:#d6ff7e; }
+
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+    <div class="navbar">
+
+        <!-- Left -->
+        <div class="nav-left">
+            <img src="images/logo.PNG" class="logo">
+            <h2 class="brand-name">Tech Company</h2>
+        </div>
+
+        <!-- Center -->
+       <div class="nav-search">
+            <input type="text" placeholder="Search For">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <!-- Right -->
+        <div class="nav-right">
+            <i class="icon">🛒</i>
+            <i class="icon">🔔</i>
+
+            <!-- Register button (default) -->
+            <button id="registerBtn" class="register-btn">
+                <span id="registerText">Register</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- MENU -->
+    <nav class="menu">
+        <a href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="product.html">Product</a>
+        <a href="service.html">Service</a>
+        <a href="contact.html">Contact</a>
+        <a href="blogs.html">Blogs</a>
+    </nav>
+
+</header>
+<!-- ================= DROPDOWN ================= -->
+<div id="dropdownMenu">
+    <a href="account.html">My Profile</a>
+    <a href="account.html">My Orders</a>
+    <a href="account.html">Settings</a>
+    <a href="account.html">Logout</a>
+</div>
+
+<!-- ================= LOGIN POPUP ================= -->
+<div id="popup" class="popup-overlay">
+    <div class="popup-box">
+        <h2>Login</h2>
+
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+
+        <button id="loginBtn" class="login-btn">Login</button>
+        <button id="closePopup" class="close-btn">Close</button>
+    </div>
+</div>
+
+<!-- ========= ABOUT US TITLE ========= -->
+<section class="about-title">
+    <h1>About Us</h1>
+    <p>
+        Discover how real people around the world have been positively impacted 
+        by our smart technology. These powerful stories show how innovation 
+        improves health, safety, and everyday living.
+    </p>
+</section>
+
+<!-- ========= CARD 1 ========= -->
+<div class="about-card card-purple">
+    <img src="images/Rectangle 287.png" class="about-img">
+    <div class="about-text">
+        <h3>Amanda Faulkner (New Zealand)</h3>
+        <p>
+            “My Apple Watch kept sending alerts that my resting heart rate was way higher 
+            than normal… I eventually decided to see my GP. That decision probably saved my 
+            life — it led to a diagnosis of acute myeloid leukemia.”
+        </p>
+    </div>
+</div>
+
+<!-- ========= CARD 2 ========= -->
+<div class="about-card card-orange">
+    <img src="images/Rectangle 261.png" class="about-img">
+    <div class="about-text">
+        <h3>Sneha Saha (Delhi, India)</h3>
+        <p>
+            “If the Apple Watch had not alerted me of the serious condition around midnight, 
+            I would have lost my life.” Her atrial fibrillation — heart rate 230 bpm — was 
+            detected during a potentially fatal episode.
+        </p>
+    </div>
+</div>
+
+<!-- ========= CARD 3 ========= -->
+<div class="about-card card-green">
+    <img src="images/Rectangle 262.png" class="about-img">
+    <div class="about-text">
+        <h3>Frank Haggerty (New Jersey, USA)</h3>
+        <p>
+            “Quite frankly, had I not had the watch on, I wouldn’t be sitting here today. 
+            It’s my best friend.” His watch detected a resting heart rate of just 30 bpm, 
+            leading to pacemaker surgery for complete heart block.
+        </p>
+    </div>
+</div>
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <!-- LEFT SIDE: Logo + Brand Name -->
+        <div class="footer-left">
+            <img src="images/logo.PNG" class="footer-logo">
+            <h2 class="footer-brand">Tech Company</h2>
+        </div>
+
+        <!-- RIGHT SIDE COLUMNS -->
+        <div class="footer-columns">
+
+            <div class="footer-col">
+                <h3>Company</h3>
+                <p>About US</p>
+                <p>Services</p>
+                <p>Community</p>
+                <p>Testimonial</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Support</h3>
+                <p>Help Center</p>
+                <p>Webians</p>
+                <p>Feedback</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Links</h3>
+                <p>Course</p>
+                <p>Service</p>
+                <p>All in ond</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact US</h3>
+                <p><i class="fa-solid fa-phone"></i> +917789879034</p>
+                <p><i class="fa-solid fa-envelope"></i> nazer2000@gmail</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SOCIAL ICONS -->
+    <div class="footer-social">
+        <i class="fab fa-google icon"></i>
+        <i class="fab fa-twitter icon"></i>
+        <i class="fab fa-linkedin icon"></i>
+        <i class="fab fa-facebook icon"></i>
+    </div>
+
+</footer>
+<script src="script.js"></script>
+<script>
+    const links = document.querySelectorAll(".menu a");
+
+links.forEach(a => {
+    a.addEventListener("click", function (e) {
+        e.preventDefault();
+        const url = this.href;
+
+        document.body.classList.add("page-flip");
+
+        setTimeout(() => {
+            window.location.href = url;
+        }, 200);
+    });
+});
+
+
+</script>
+</body>
+</html>

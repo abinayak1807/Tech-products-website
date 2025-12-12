@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service – Tech Company</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f8f2ff;
+    padding:20px;
+}
+
+/* PAGE TITLE */
+.service-title{
+    text-align:center;
+    font-size:48px;
+    font-weight:700;
+    margin-top:20px;
+}
+
+.service-subtitle{
+    text-align:center;
+    margin-top:10px;
+    font-size:20px;
+    color:#333;
+}
+
+/* SERVICE CARDS WRAPPER */
+.service-container{
+    margin-top:40px;
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+    align-items:center;
+}
+
+/* SERVICE CARD */
+.service-card{
+    width:80%;
+    background:white;
+    border-radius:14px;
+    padding:20px;
+    display:flex;
+    gap:20px;
+    align-items:center;
+    box-shadow:0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* CARD COLORS */
+.card-purple{ background:#d8a5ff; }
+.card-orange{ background:#ffcb80; }
+.card-blue{ background:#8cd5e5; }
+.card-gray{ background:#df96bb; }
+
+.service-card img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:50%;
+    background:white;
+}
+
+.service-text h3{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.service-text p,
+.service-text li{
+    font-size:16px;
+    line-height:26px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .service-card{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+    <div class="navbar">
+
+        <!-- Left -->
+        <div class="nav-left">
+            <img src="images/logo.PNG" class="logo">
+            <h2 class="brand-name">Tech Company</h2>
+        </div>
+
+        <!-- Center -->
+       <div class="nav-search">
+            <input type="text" placeholder="Search For">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <!-- Right -->
+        <div class="nav-right">
+            <i class="icon">🛒</i>
+            <i class="icon">🔔</i>
+
+            <!-- Register button (default) -->
+            <button id="registerBtn" class="register-btn">
+                <span id="registerText">Register</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- MENU -->
+    <nav class="menu">
+        <a href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="product.html">Product</a>
+        <a href="service.html">Service</a>
+        <a href="contact.html">Contact</a>
+        <a href="blogs.html">Blogs</a>
+    </nav>
+
+</header>
+<!-- ================= DROPDOWN ================= -->
+<div id="dropdownMenu">
+    <a href="account.html">My Profile</a>
+    <a href="account.html">My Orders</a>
+    <a href="account.html">Settings</a>
+    <a href="account.html">Logout</a>
+</div>
+
+<!-- ================= LOGIN POPUP ================= -->
+<div id="popup" class="popup-overlay">
+    <div class="popup-box">
+        <h2>Login</h2>
+
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+
+        <button id="loginBtn" class="login-btn">Login</button>
+        <button id="closePopup" class="close-btn">Close</button>
+    </div>
+</div>
+
+<!-- MAIN TITLE -->
+<h1 class="service-title">Service</h1>
+<p class="service-subtitle">We Provide More Than High - Tech Product</p>
+
+<!-- SERVICE CARDS -->
+<div class="service-container">
+
+    <!-- Card 1 -->
+    <div class="service-card card-purple">
+        <img src="images/Ellipse 83.png" alt="">
+        <div class="service-text">
+            <h3>Life Time Guarantee</h3>
+            <ul>
+                <li>Lifetime software security updates</li>
+                <li>Free repairs for manufacturing defects in electrical parts</li>
+                <li>Free technician visits for qualified issues</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="service-card card-orange">
+        <img src="images/Ellipse 80.png" alt="">
+        <div class="service-text">
+            <h3>Good Price</h3>
+            <p>
+                Looking for the best deals on gadgets and appliances you rely on every day?  
+                We’ve got you covered with high-performance tech at budget-friendly prices!
+            </p>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="service-card card-blue">
+        <img src="images/Ellipse 81.png" alt="">
+        <div class="service-text">
+            <h3>Free Software Updates</h3>
+            <ul>
+                <li>Regular security patches, performance boosts & new features</li>
+                <li>Stay up-to-date with the latest AI cooling algorithms</li>
+                <li>Improved wash-cycle optimization</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="service-card card-gray">
+        <img src="images/Ellipse 82.png" alt="">
+        <div class="service-text">
+            <h3>24/7 Support System</h3>
+            <p>
+                We don’t just sell technology — we stand by it.  
+                Our Product Support System is designed to deliver seamless, long-term assistance 
+                across your entire smart home ecosystem.
+            </p>
+        </div>
+    </div>
+
+</div> <br><br>
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <!-- LEFT SIDE: Logo + Brand Name -->
+        <div class="footer-left">
+            <img src="images/logo.PNG" class="footer-logo">
+            <h2 class="footer-brand">Tech Company</h2>
+        </div>
+
+        <!-- RIGHT SIDE COLUMNS -->
+        <div class="footer-columns">
+
+            <div class="footer-col">
+                <h3>Company</h3>
+                <p>About US</p>
+                <p>Services</p>
+                <p>Community</p>
+                <p>Testimonial</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Support</h3>
+                <p>Help Center</p>
+                <p>Webians</p>
+                <p>Feedback</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Links</h3>
+                <p>Course</p>
+                <p>Service</p>
+                <p>All in ond</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact US</h3>
+                <p><i class="fa-solid fa-phone"></i> +917789879034</p>
+                <p><i class="fa-solid fa-envelope"></i> nazer2000@gmail</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SOCIAL ICONS -->
+    <div class="footer-social">
+        <i class="fab fa-google icon"></i>
+        <i class="fab fa-twitter icon"></i>
+        <i class="fab fa-linkedin icon"></i>
+        <i class="fab fa-facebook icon"></i>
+    </div>
+
+</footer>
+<script src="script.js"></script>
+<script>
+    const links = document.querySelectorAll(".menu a");
+
+links.forEach(a => {
+    a.addEventListener("click", function (e) {
+        e.preventDefault();
+        const url = this.href;
+
+        document.body.classList.add("page-flip");
+
+        setTimeout(() => {
+            window.location.href = url;
+        }, 200);
+    });
+});
+
+
+</script>
+</body>
+</html>
